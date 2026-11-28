@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-obsidian: #0b0d10;
+  --color-velvet: #12151b;
+  --color-velvet-card: #181c24;
+  --color-champagne: #d9b468;
+  --color-champagne-light: #ecd296;
+  --color-burgundy: #8b3243;
+  --color-ivory: #f5f2eb;
+  --color-ivory-muted: #b5afa4;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0d10;
+    color: #f5f2eb;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0d10;
+    color: #f5f2eb;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.deco-grid {
+  background-image: linear-gradient(rgba(217, 180, 104, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 180, 104, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
